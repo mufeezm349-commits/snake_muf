@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Muf</title>
+  <style>
+    body { margin:0; display:flex; justify-content:center; align-items:center; height:100vh; background:#111; }
+    canvas { background:#222; border:2px solid #555; }
+    #hud { color:#fff; font-family:sans-serif; margin-top:0.5rem; text-align:center; }
+  </style>
+</head>
+<body>
+  <div>
+    <canvas id="game" width="400" height="400"></canvas>
+    <div id="hud">Score: <span id="score">0</span> | High: <span id="high">0</span></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

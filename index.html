@@ -3,18 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snake Muf</title>
-  <style>
-    body { margin:0; display:flex; justify-content:center; align-items:center; height:100vh; background:#111; }
-    canvas { background:#222; border:2px solid #555; }
-    #hud { color:#fff; font-family:sans-serif; margin-top:0.5rem; text-align:center; }
-  </style>
+  <title>Snake Muf — Multiplayer Arena</title>
 </head>
 <body>
-  <div>
-    <canvas id="game" width="400" height="400"></canvas>
-    <div id="hud">Score: <span id="score">0</span> | High: <span id="high">0</span></div>
-  </div>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Snake Muf <span class="badge">Arena</span></h1>
+      </div>
+      <div class="topbar-stats">
+        <div class="stat-pill">Best Score: <strong id="high-score">0</strong></div>
+        <button id="btn-pause" class="btn btn-secondary" type="button" disabled>Pause</button>
+        <button id="btn-restart" class="btn btn-secondary" type="button" disabled>Restart</button>
+        <button id="btn-lobby" class="btn btn-secondary" type="button">Lobby</button>
+      </div>
+    </header>
+
+    <section class="arena-layout">
+      <div class="board-wrap">
+        <canvas id="game" width="600" height="600"></canvas>
+
+        <div id="overlay-lobby" class="overlay">
+          <div class="modal">
+            <h2>Multiplayer Snake Arena</h2>
+            <p class="subtitle">
+              Each snake has a unique color. Crash into another snake's body to die and drop food along your body!
+            </p>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Human Players</span>
+                <select id="opt-humans">
+                  <option value="1">1 Player (WASD)</option>
+                  <option value="2" selected>2 Players (WASD + Arrows)</option>
+                  <option value="3">3 Players (+ IJKL)</option>
+                  <option value="4">4 Players (+ TFGH)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>AI Bot Snakes</span>
+                <select id="opt-bots">
+                  <option value="0">0 Bots</option>
+                  <option value="1" selected>1 Bot</option>
+                  <option value="2">2 Bots</option>
+                  <option value="3">3 Bots</option>
+                  <option value="4">4 Bots</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Speed</span>
+                <select id="opt-speed">
+                  <option value="155">Chill (Slow)</option>
+                  <option value="120" selected>Normal</option>
+                  <option value="85">Turbo (Fast)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Arena Borders</span>
+                <select id="opt-walls">
+                  <option value="solid" selected>Solid Walls</option>
+                  <option value="wrap">Wrap-Around</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="lobby-legend" class="legend"></div>
+
+            <button id="btn-start" class="btn btn-primary" type="button">Start Match</button>
+          </div>
+        </div>
+
+        <div id="overlay-pause" class="overlay hidden">
+          <div class="modal compact">
+            <h2>Game Paused</h2>
+            <p class="subtitle">Press <strong>Space</strong> or click Resume to continue.</p>
+            <div class="modal-actions">
+              <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+              <button id="btn-pause-lobby" class="btn btn-secondary" type="button">Lobby</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="overlay-gameover" class="overlay hidden">
+          <div class="modal compact">
+            <h2 id="winner-title">Match Complete</h2>
+            <p id="winner-subtitle" class="subtitle"></p>
+            <div id="final-standings" class="standings"></div>
+            <div class="modal-actions">
+              <button id="btn-play-again" class="btn btn-primary" type="button">Play Again (R)</button>
+              <button id="btn-over-lobby" class="btn btn-secondary" type="button">Lobby</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>Live Scoreboard</h3>
+          <ul id="scoreboard" class="scoreboard"></ul>
+        </div>
+
+        <div class="panel">
+          <h3>Controls</h3>
+          <ul class="controls-list">
+            <li><kbd>W A S D</kbd> <span>Player 1</span></li>
+            <li><kbd>Arrows</kbd> <span>Player 2</span></li>
+            <li><kbd>I J K L</kbd> <span>Player 3</span></li>
+            <li><kbd>T F G H</kbd> <span>Player 4</span></li>
+            <li><kbd>Space</kbd> / <kbd>P</kbd> <span>Pause / Resume</span></li>
+            <li><kbd>R</kbd> <span>Restart Match</span></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
